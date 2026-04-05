@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pro Music Player — Music Not Everyone Can Hear</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Canvas animated background -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Floating particles -->
+    <div class="particles"></div>
+
+    <!-- Player -->
+    <div class="scene">
+      <div class="card">
+        <!-- Top controls -->
+        <div class="card-top">
+          <div class="pill-row">
+            <div class="quality-pill">HI-RES</div>
+            <div class="menu-btn"><span></span><span></span><span></span></div>
+          </div>
+
+          <!-- Vinyl disc -->
+          <div class="art-wrap">
+            <div class="art-glow"></div>
+            <div class="art-disc">
+              <div class="disc-spin" id="dspin">
+                <div class="disc-ring r1"></div>
+                <div class="disc-ring r2"></div>
+                <div class="disc-ring r3"></div>
+                <div class="disc-ring r4"></div>
+                <div class="disc-ring r5"></div>
+              </div>
+              <div class="disc-center"></div>
+            </div>
+          </div>
+
+          <!-- Waveform -->
+          <div class="waveform" id="wv">
+            <div class="wbar wbar-1"></div>
+            <div class="wbar wbar-2"></div>
+            <div class="wbar wbar-3"></div>
+            <div class="wbar wbar-4"></div>
+            <div class="wbar wbar-5"></div>
+            <div class="wbar wbar-6"></div>
+            <div class="wbar wbar-7"></div>
+            <div class="wbar wbar-8"></div>
+            <div class="wbar wbar-9"></div>
+            <div class="wbar wbar-10"></div>
+            <div class="wbar wbar-11"></div>
+            <div class="wbar wbar-12"></div>
+            <div class="wbar wbar-13"></div>
+            <div class="wbar wbar-14"></div>
+            <div class="wbar wbar-15"></div>
+          </div>
+
+          <!-- Track info -->
+          <div class="track-meta">
+            <div class="track-name" id="tname">Invisible Song</div>
+            <div class="track-artist" id="tartist">The Inaudible · 2024</div>
+          </div>
+
+          <!-- Like / number / share -->
+          <div class="like-row">
+            <button
+              class="like-btn"
+              id="likebtn"
+              title="Like"
+              onclick="toggleLike()"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#ff4d6d"
+                stroke-width="2"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06
+                       a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78
+                       1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+            </button>
+            <span class="song-number" id="snum">01 / 04</span>
+            <button class="share-btn" title="Share">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="rgba(255,255,255,0.65)"
+                stroke-width="2"
+              >
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="prog-wrap">
+            <div class="prog-bg">
+              <div class="prog-bar" id="pbar"></div>
+            </div>
+            <div class="time-row">
+              <span id="cur">0:00</span>
+              <span>2:00</span>
+            </div>
+          </div>
+
+          <!-- Playback controls -->
+          <div class="controls">
+            <button class="ctrl-btn" title="Previous Track" onclick="prevT()">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+              </svg>
+            </button>
+
+            <button
+              class="play-btn"
+              id="pb"
+              title="Play/Pause"
+              onclick="toggle()"
+            >
+              <svg
+                id="picon"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="white"
+              >
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+            </button>
+
+            <button class="ctrl-btn" title="Next Track" onclick="nextT()">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M6 18l8.5-6L6 6v12zm2-8.14L11.03 12 8 14.14V9.86zM16 6h2v12h-2z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- /card-top -->
+
+        <!-- Volume -->
+        <div class="vol-section">
+          <div class="vol-label">
+            <span>VOLUME</span>
+            <span id="vnum">75%</span>
+          </div>
+          <div class="vol-track">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="rgba(255,255,255,0.3)"
+            >
+              <path d="M3 9v6h4l5 5V4L7 9H3z" />
+            </svg>
+            <input
+              type="range"
+              class="vol-sl"
+              min="0"
+              max="100"
+              value="75"
+              step="1"
+              title="Volume Control"
+              aria-label="Volume"
+              oninput="onVol(this.value)"
+            />
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="rgba(255,255,255,0.3)"
+            >
+              <path
+                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05
+                     c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71
+                     s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Status message -->
+        <div class="msg-bar">
+          <div class="msg-dot off" id="mdot"></div>
+          <div class="msg-text" id="msg">Press play — music awaits 🎵</div>
+        </div>
+      </div>
+      <!-- /card -->
+    </div>
+    <!-- /scene -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
